@@ -16,6 +16,7 @@ The Benchmark consist of asking a series of questions 50 times.
   x=prompt_id
   y={['median_elapsed_time', 'min_elapsed_time', 'max_elapsed_time']}
   groupBy=prompt_id
+  type=grouped
   title="Response Time (ms)"
 />
 
@@ -45,6 +46,7 @@ The Benchmark consist of asking a series of questions 50 times.
   x=prompt_id
   y={['median_tokens', 'min_tokens', 'max_tokens']}
   groupBy=prompt_id
+  type=grouped
   title="Token per reply"
 />
 
@@ -62,12 +64,25 @@ The Benchmark consist of asking a series of questions 50 times.
 select
   r.prompt_id as prompt_id,
   r.loop as loop,
+  r.tokens as tokens,
+  r.elapsed_time as elapsed_time,
   r.reply as reply,
   p.prompt as prompt
 from benchmark.ollama_l10_deepseek_r1_32b as r
 inner join benchmark.prompts p on p.prompt_id = r.prompt_id
 where r.prompt_id='${inputs.prompt_dropdown.value}'
 ```
+
+<LineChart
+    data={replies}
+    x=loop
+    y=elapsed_time
+    y2=tokens
+    y2SeriesType=bar
+    labels=true
+    yAxisTitle="Tokens and reply time per Prompt"
+/>
+
 {#each replies as reply}
 
 ### Loop {reply.loop}
