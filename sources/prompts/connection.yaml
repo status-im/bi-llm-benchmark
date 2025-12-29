@@ -1,0 +1,5 @@
+name: prompts
+type: csv
+options:
+  header: true
+  delim: |
