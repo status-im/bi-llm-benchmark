@@ -2,6 +2,8 @@
 title: Result Ollama Benchmark
 ---
 
+<LastRefreshed/>
+
 Here are the results of the benchmark using **Ollama** as Inference server and **deepseek-r1:32b** model
 <Details title='Benchmark Process'>
 The Benchmark consist of asking a series of questions 50 times.
