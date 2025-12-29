@@ -1,4 +1,4 @@
-name: prompts
+name: benchmark
 type: csv
 options:
   header: true

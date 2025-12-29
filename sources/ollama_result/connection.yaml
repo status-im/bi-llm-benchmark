@@ -1,5 +1,0 @@
-name: ollama_result
-type: csv
-options:
-  header: true
-  delim: |

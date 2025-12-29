@@ -50,11 +50,31 @@ The Benchmark consist of asking a series of questions 50 times.
 
 ## Reply
 
-<DataTable data={benchmarks} groupBy=prompt_id>
-  <Column id="loop" title="Loop"/>
-  <Column id="reply" title="Reply"/>
-</DataTable>
+<Dropdown
+    data={benchmarks}
+    name=prompt_dropdown
+    title="Select a Prompt"
+    defaultValue="1"
+    value=prompt_id
+/>
 
+```sql replies
+select
+  r.prompt_id as prompt_id,
+  r.loop as loop,
+  r.reply as reply,
+  p.prompt as prompt
+from benchmark.ollama_l10_deepseek_r1_32b as r
+inner join benchmark.prompts p on p.prompt_id = r.prompt_id
+where r.prompt_id='${inputs.prompt_dropdown.value}'
+```
+{#each replies as reply}
+
+### Loop {reply.loop}
+
+{reply.reply}<LineBreak/>
+
+{/each}
 
 
 ```sql benchmarks
@@ -65,7 +85,7 @@ SELECT
     elapsed_time,
     tokens,
     reply
-FROM ollama_result.l10_result
+FROM benchmark.ollama_l10_deepseek_r1_32b
 ```
 
 
@@ -79,6 +99,7 @@ FROM ollama_result.l10_result
     median(tokens) AS median_tokens,
     min(tokens) AS min_tokens,
     max(tokens) AS max_tokens
-  FROM ollama_result.l10_result
+  FROM benchmark.ollama_l10_deepseek_r1_32b
   GROUP BY prompt_id, model
 ```
+

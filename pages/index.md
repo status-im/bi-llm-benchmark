@@ -27,7 +27,7 @@ The prompts used for benchmarking are the following:
 ```sql prompts
 select
 *
-from prompts.benchmark_prompt
+from benchmark.benchmark_prompt
 order by prompt_id
 ```
 </Details>
