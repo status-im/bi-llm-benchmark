@@ -1,4 +1,5 @@
 select
-*
-from benchmarks.prompts
+  prompt_id,
+  prompt
+from benchmark.prompts
 order by prompt_id

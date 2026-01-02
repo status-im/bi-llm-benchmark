@@ -1,5 +1,6 @@
 ---
-title: LLM Benchamrk
+title: IFT LLM Benchmark
+full_width: true
 queries:
   - benchmarks.sql
   - prompts.sql
