@@ -1,5 +1,8 @@
 ---
 title: LLM Benchamrk
+queries:
+  - benchmarks.sql
+  - prompts.sql
 ---
 
 ## Process
@@ -22,18 +25,12 @@ The prompts used for benchmarking are the following:
 {prompt.prompt_id}. {prompt.prompt}
 
 {/each}
-
-
-```sql prompts
-select
-*
-from benchmark.benchmark_prompt
-order by prompt_id
-```
 </Details>
 
+## List of benchamrks results
 
+{#each benchmarks as benchmark}
 
-## Results
+- [{benchmark.model}](/{benchmark.result_file}) - done the <Value data={benchmark} column=date fmt='dddd mmmm d, yyyy' />. Inference used {benchmark.inference}.
 
-* [Ollama result](./ollama)
+{/each}
