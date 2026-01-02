@@ -2,4 +2,4 @@ model|context_size|inference|result_file|date
 deepseek-r1-32b||ollama|ollama_l10_deepseek_r1_32b|2025-12-18
 qwen3-30b|30k|vllm|qwen3_30b_30k_ctx|2025-12-19
 ministral3-8b|10k|vllm|ministral3_8b_10k_ctx|2025-12-19
-openai-oss-20b|10k|vllm|oss_20b_10k|2025-12-30
+openai-oss-20b|10k|vllm|oss_20b_10k_ctx|2025-12-30

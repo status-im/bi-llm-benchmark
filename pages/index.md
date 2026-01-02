@@ -28,10 +28,8 @@ The prompts used for benchmarking are the following:
 {/each}
 </Details>
 
-## List of benchamrks results
+## Look at the results
 
-{#each benchmarks as benchmark}
-
-- [{benchmark.model}](/{benchmark.result_file}) - done the <Value data={benchmark} column=date fmt='dddd mmmm d, yyyy' />. Inference used {benchmark.inference}.
-
-{/each}
+- [Single result](/result.md)
+- [Compare two results](./compare-models.md)
+- [Compare a Model with the entire results sets](./compare-models.md)

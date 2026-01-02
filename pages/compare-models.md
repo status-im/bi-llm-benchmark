@@ -11,7 +11,6 @@ queries:
   - stats_loop_2: compare/stats_loop_2.sql
   - stats_prompt_2: compare/stats_prompt_2.sql
   - benchmark_2: compare/benchmark_2.sql
-
 ---
 <Grid cols=2>
 <Dropdown
