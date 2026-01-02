@@ -1,14 +1,11 @@
 ---
-title: Result of vLLM Ministral3 Benchmark
+title: Resullt of ${params.model} Bencharmks on vLLM
 ---
+
 
 <LastRefreshed/>
 
-Here are the results of the benchmark using **vLLM** as Inference server and **Ministral3-8B** model.
-
-<Details title='Benchmark Process'>
-The Benchmark consist of asking a series of questions 50 times.
-</Details>
+Here are the results of the benchmark using **vLLM** as Inference server and **${params.model}** model.
 
 ## Response Time
 
@@ -69,7 +66,7 @@ select
   r.elapsed_time as elapsed_time,
   r.reply as reply,
   p.prompt as prompt
-from benchmark.ministral3_8b_10k_ctx as r
+from benchmark.${params.result_file} as r
 inner join benchmark.prompts p on p.prompt_id = r.prompt_id
 where r.prompt_id='${inputs.prompt_dropdown.value}'
 ```
@@ -101,7 +98,7 @@ SELECT
     elapsed_time,
     tokens,
     reply
-FROM benchmark.ministral3_8b_10k_ctx
+FROM benchmark.${params.result_file}
 ```
 
 
@@ -115,7 +112,7 @@ FROM benchmark.ministral3_8b_10k_ctx
     median(tokens) AS median_tokens,
     min(tokens) AS min_tokens,
     max(tokens) AS max_tokens
-  FROM benchmark.ministral3_8b_10k_ctx
+  FROM benchmark.${params.result_file}
   GROUP BY prompt_id, model
 ```
 
