@@ -79,7 +79,7 @@ It was done the <Value data={info_2} column=date /> using <Value data={info_2} c
         />
     </Group>
     <Group>
-        <DataTable data={stats_loop_1}>
+        <DataTable data={stats_loop_2}>
             <Column id=loop />
             <Column id=median_time align=center/>
             <Column id=max_time align=center/>
