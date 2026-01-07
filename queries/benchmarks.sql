@@ -4,6 +4,6 @@ select
     result_file,
     inference,
     date,
-    CONCAT(date, ' - ', model) as full_name
-from benchmark.benchmarks
-ORDER BY full_name
+    CONCAT(date, ' - ', model) AS full_name
+FROM benchmark.benchmarks
+ORDER BY full_name DESC
